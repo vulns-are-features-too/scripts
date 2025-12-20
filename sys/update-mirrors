@@ -13,13 +13,14 @@ download() {
 
 rank() {
   echo "Ranking $mirrors mirrors"
-  { time rankmirrors -n $mirrors /tmp/mirrorlist.bak; } \
-    | grep https > /tmp/mirrorlist \
-    && notify-send "Finished ranking mirrors. Enter sudo password"
+  { time rankmirrors -n $mirrors /tmp/mirrorlist.bak; } | grep https > /tmp/mirrorlist
 }
 
 install() {
-  sudo mv /tmp/mirrorlist /tmp/mirrorlist.bak /etc/pacman.d/
+  if ! sudo -n mv /tmp/mirrorlist /tmp/mirrorlist.bak /etc/pacman.d/; then
+    notify-send "$(basename "$0") needs sudo password"
+    sudo mv /tmp/mirrorlist /tmp/mirrorlist.bak /etc/pacman.d/
+  fi
 }
 
 if [ $# -eq 0 ]; then
