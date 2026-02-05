@@ -1,0 +1,5 @@
+#!/usr/bin/sh
+
+# Get the default gateway interface name
+
+ip route show default | cut -d' ' -f5
