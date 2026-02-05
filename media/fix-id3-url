@@ -1,5 +1,5 @@
 #!/bin/bash
-# Fix URL text frames messed up by audacity
+# Fix id3 metadata URL messed up by audacity (text frames & album artist)
 
 set -eu
 
@@ -18,14 +18,27 @@ for f in "$@"; do
     issues="$issues\n$issue"
     continue
   fi
-  url="$(eyeD3 "$f" | grep -E '^https://.*$' | uniq)"
+
+  metadata="$(eyeD3 "$f")"
+
+  url="$(echo "$metadata" | grep -oP '\bhttps://.*$' | uniq)"
   if [ "$(echo "$url" | wc -l)" -gt 1 ]; then
     issue="[!] Multiple URLs detected in: $f" >&2
     issues="$issues\n$issue"
     continue
   fi
-  if [ "$url" != "" ]; then
-    eyeD3 "$f" --user-text-frame "TXXX:" --url-frame "WOAS:$url" --user-text-frame "URL:$url"
+
+  album_artist="$(echo "$metadata" | grep -E '^album artist: ' | cut -d' ' -f3-)"
+  if [ "$album_artist" != "" ]; then
+    :
+  elif echo "$metadata" | grep -q -E '^album: .+'; then
+    album_artist="$(echo "$metadata" | grep -E '^artist: ' | cut -d' ' -f2-)"
+  else
+    album_artist=''
+  fi
+
+  if [ "$url" != "" ] || [ "$album_artist" != "" ]; then
+    eyeD3 "$f" --user-text-frame "TXXX:" --url-frame "WOAS:$url" --user-text-frame "URL:$url" -b "$album_artist"
   fi
 done
 
