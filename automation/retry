@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Retry a command some specified number of times if failed.
+# To be prepended to commands like sudo.
+
+retries="$1"
+
+usage() {
+  echo "usage: retry RETRIES CMD" >&2
+}
+
+if [[ $# -lt 2 ]]; then
+  echo "not enough arguments" >&2
+  usage
+  exit 1
+fi
+
+if ! [[ "$retries" =~ ^[0-9]+$ ]]; then
+  echo "1st argument must be a number" >&2
+  usage
+  exit 1
+fi
+
+shift 1
+
+"$@"
+code=$?
+
+fails=0
+while [[ "$code" -ne 0 ]] && [[ "$fails" -lt "$retries" ]]; do
+  ((fails++))
+  "$@"
+  code=$?
+done
