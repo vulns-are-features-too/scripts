@@ -1,0 +1,26 @@
+#!/usr/bin/env sh
+# usage headtail [lines]
+# arg `lines` (optional) is how many lines in total (half from start, half from end, +1 "..." in middle if truncated)
+
+lines="${1:-10}"
+
+if [ "$lines" -eq 1 ]; then
+  head -1
+  exit
+fi
+
+awk -v n="$lines" '
+{ lines[NR] = $0 }
+END {
+    if (NR <= n) {
+        for (i = 1; i <= NR; i++) print lines[i]
+        exit
+    }
+
+    head = int(n / 2)
+    tail = int((n - 1) / 2)
+
+    for (i = 1; i <= head; i++) print lines[i]
+    print "..."
+    for (i = NR - tail + 1; i <= NR; i++) print lines[i]
+}'
