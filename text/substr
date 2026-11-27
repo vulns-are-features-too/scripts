@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+n=$1
+if ((n > 0)); then
+  cut -c1-"$n"
+elif ((n < 0)); then
+  awk -v n="$((-n))" '{print substr($0, length($0)-n+1)}'
+else
+  echo "provide a single positive/negative integer"
+  exit 1
+fi
