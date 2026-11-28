@@ -1,3 +1,6 @@
 #!/bin/bash
 
-ddcutil setvcp 12 --display 1 $@ || echo "failed to set contrast" >&2
+ddcutil setvcp 12 --display 1 "$@" || (
+  echo "failed to set contrast" >&2
+  exit 1
+)

@@ -1,3 +1,6 @@
 #!/bin/bash
 
-ddcutil setvcp 10 --display 1 $@ || echo "failed to set brightness" >&2
+ddcutil setvcp 10 --display 1 "$@" || (
+  echo "failed to set brightness" >&2
+  exit 1
+)

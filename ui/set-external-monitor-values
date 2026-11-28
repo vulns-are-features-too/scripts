@@ -1,4 +1,4 @@
 #!/bin/bash
 
-set-brightness-external-monitor "$@" || set-brightness-external-monitor "$@"
-set-contrast-external-monitor "$@" || set-contrast-external-monitor "$@"
+retry 1 set-brightness-external-monitor "$@"
+retry 1 set-contrast-external-monitor "$@"
