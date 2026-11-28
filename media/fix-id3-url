@@ -43,6 +43,6 @@ for f in "$@"; do
 done
 
 if [ "$issues" != "" ]; then
-  echo "$issues" >&2
+  echo -e "$issues" >&2
   exit 1
 fi
