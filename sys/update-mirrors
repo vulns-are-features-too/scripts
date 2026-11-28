@@ -17,10 +17,11 @@ rank() {
 }
 
 install() {
-  if ! sudo -n mv /tmp/mirrorlist /tmp/mirrorlist.bak /etc/pacman.d/; then
-    notify-send "$(basename "$0") needs sudo password"
-    sudo mv /tmp/mirrorlist /tmp/mirrorlist.bak /etc/pacman.d/
-  fi
+  notify-send "$(basename "$0") waiting to install"
+  difft /tmp/mirrorlist /etc/pacman.d/mirrorlist
+  echo 'Press ENTER to install...'
+  read -r <'/dev/tty'
+  sudo mv /tmp/mirrorlist /tmp/mirrorlist.bak /etc/pacman.d/
 }
 
 if [ $# -eq 0 ]; then
