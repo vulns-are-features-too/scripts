@@ -1,10 +1,11 @@
 #!/bin/sh
 
 set -e
+min_age=7
 
 rustup update
 cargo install-update -a
 
-npm -g update
+npm -g update --audit --min-release-age=$min_age
 
-pipx upgrade-all
+pipx upgrade-all --cooldown=$min_age
