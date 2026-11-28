@@ -12,7 +12,7 @@ case "$1" in
 		setsid -f pueue add -- curl -LO "$1" >/dev/null 2>&1 ;;
   magnet:?*)
     name="$(echo "$1" | grep -oP '(?<=&dn=).+?(?=(&|$))' | urldecode)"
-    if [[ $name -eq "" ]]; then
+    if [[ "$name" -eq "" ]]; then
       name="$1"
     fi
     transmission-remote -a "$1" && notify-send "Added magnet: $name";;
