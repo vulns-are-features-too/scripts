@@ -28,6 +28,9 @@ code=$?
 fails=0
 while [[ "$code" -ne 0 ]] && [[ "$fails" -lt "$retries" ]]; do
   ((fails++))
+  echo
+  echo "===== retry $fails ====="
+  echo
   "$@"
   code=$?
 done
