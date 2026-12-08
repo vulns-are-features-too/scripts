@@ -1,0 +1,13 @@
+#!/bin/bash
+# play selected playlist
+set -euo pipefail
+
+if [ $# -eq 0 ]; then
+  playlist="$(mpc lsplaylist | fzf --select-1)"
+else
+  playlist="$(mpc lsplaylist | grep "$1" | fzf --select-1)"
+fi
+
+mpc clear
+mpc load "$playlist"
+mpc play
