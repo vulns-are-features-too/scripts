@@ -1,6 +1,12 @@
 #!/bin/sh
 
+status="$(mpc status '%state%')"
+
 mpc update
 mpc clear
 mpc add /
-mpc play
+mpc random
+
+if [ "$status" = 'playing' ]; then
+  mpc play
+fi
