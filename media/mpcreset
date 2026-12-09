@@ -5,7 +5,6 @@ status="$(mpc status '%state%')"
 mpc update
 mpc clear
 mpc add /
-mpc random
 
 if [ "$status" = 'playing' ]; then
   mpc play
